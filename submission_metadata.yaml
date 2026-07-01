@@ -1,0 +1,44 @@
+# Redrob Hackathon — Submission Metadata
+team_name: "AbhishekSai Guntuku"
+
+primary_contact:
+  name: "AbhishekSai Guntuku"
+  email: "scs634959@gmail.com"
+  phone: "+91-XXXXXXXXXX" # Please update with your actual phone number
+
+team_members:
+  - name: "AbhishekSai Guntuku"
+    email: "scs634959@gmail.com"
+    role: "ML Engineer"
+
+github_repo: "https://github.com/AbhishekSaiGuntuku/india-runs-challenge"
+sandbox_link: "https://colab.research.google.com/drive/1XXXXXXXXXX" # Please update with your Colab notebook link
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+compute:
+  platform: "Local Windows PC"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.11"
+  os: "Windows"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+ai_tools_used:
+  - "Gemini"
+
+ai_usage_summary: |
+  Used Gemini (Antigravity) to design the heuristic scoring pipeline, handle honeypot verification rules, and build format validation scripts. No candidate data was sent to external APIs during ranking.
+
+methodology_summary: |
+  We designed a multi-stage heuristic ranking pipeline. First, we exclude honeypot trap profiles using logical integrity checks (e.g. comparing company founding years like CRED 2018 or Sarvam AI 2023 with candidate start dates, and flagging profiles claiming expert status with 0-duration experience). Next, we apply hard constraints (disqualifying consulting-only experience, non-NLP vision specialists, and pure managers). Candidates are then scored based on NLP/IR technical skills (weighted by proficiency and duration) and years of experience (targeting the 5-9 year founding engineer sweet spot). Finally, scores are modified using a multiplicative behavioral multiplier (active status, notice period, and responsiveness). The algorithm runs in under 15 seconds on a standard CPU.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
